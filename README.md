@@ -31,6 +31,7 @@ Setup:
 
 - `git clone` the repo
 - Run `npm install` in the project root
+- Make sure you have `chromium-browser` installed
 - Run `npm run start:chrome` to build the extension in watch mode and start a fresh chrome browser session with the extension loaded. Any changes you make to the code will result in the extension being reloaded. You might need to reload the gmail web page for them to show up, though.
 
 You can also load the extension manually in Chrome using the following steps:
@@ -41,6 +42,10 @@ You can also load the extension manually in Chrome using the following steps:
 - If you make changes to the code, click the Reload link on the `chrome://extensions` page and then reload your Gmail tab to pick up the changes.
 - Errors will show up in the console
 
+#### Running on WSL2
+
+If you're running on WSL2, you'll need to use `npm run start:chrome:wsl` instead of `npm run start:chrome`. You'll also need to make sure you have the non-snap version of chromium-browser installed. You can do this by running `sudo apt-get install chromium` if your WSL2 distribution is Debian. Ubuntu-based distributions default to the snap version of chromium-browser, which doesn't work with web-ext, so you'll need to use a PPL such as [XtraDeb Chromium](https://xtradeb.net/apps/chromium/) to install the non-snap version.
+
 ### Coding Standards
 
 [Prettier](https://prettier.io/) is used to enforce code style and [eslint](https://eslint.org/) is used to check for best practices. Both are enforced automatically at commit time using [lint-staged](https://github.com/okonet/lint-staged) and [husky](https://github.com/typicode/husky).
@@ -49,9 +54,9 @@ You can also load the extension manually in Chrome using the following steps:
 
 Commit messages are required to follow the [AngularJS's commit message convention](https://github.com/angular/angular/blob/master/CONTRIBUTING.md#-commit-message-guidelines). This allows us to automatically increment the version numbering of the extension using the [SemVer](https://semver.org/) standard and generate release notes. We use the [Commitizen](https://github.com/commitizen/cz-cli) library to provide interactive prompts to help generate the commit messages. Once you've run `npm install` as instructed in the development setup section, Commitizen will be run whenever you execute the `git commit` command.
 
-### Enzyme Tests
+### Unit Tests
 
-Tests are written using [enzyme](https://github.com/enzymejs/enzyme). They can either be run from the command line using:
+Tests are written using jest and react testing library. They can either be run from the command line using:
 
 ```
 npm test
@@ -72,20 +77,6 @@ To publish this release, download the zip file from GitHub. Find the Just Not So
 ### To publish changes to justnotsorry.com
 
 See the [website README.md](./site/README.md) for more information.
-
-### Libraries Used
-
-For production:
-
-- [dom-regexp-match](https://github.com/webmodules/dom-regexp-match)
-- Based on [gmail-chrome-extension-boilerplate](https://github.com/KartikTalwar/gmail-chrome-extension-boilerplate)
-- [preact/compat](https://github.com/preactjs/preact-compat)
-
-For test:
-
-- [enzyme](https://github.com/enzymejs/enzyme)
-- [jest](https://github.com/facebook/jest)
-- [jest-enzyme](https://www.npmjs.com/package/jest-enzyme)
 
 ### License
 
